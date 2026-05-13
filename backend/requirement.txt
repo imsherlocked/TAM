@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+jaydebeapi
+JPype1
+pydantic-settings
+python-dotenv

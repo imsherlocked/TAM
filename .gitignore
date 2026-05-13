@@ -1,0 +1,97 @@
+# ==========================================
+# PYTHON
+# ==========================================
+
+# Virtual environments
+.venv/
+.venv312/
+backend/venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python build artifacts
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Logs
+*.log
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# FASTAPI / UVICORN
+# ==========================================
+
+uvicorn.log
+
+# ==========================================
+# NODE / REACT / VITE
+# ==========================================
+
+frontend/node_modules/
+
+# React/Vite build outputs
+frontend/dist/
+frontend/build/
+
+# npm logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# IDE / OS FILES
+# ==========================================
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# PM2
+# ==========================================
+
+.pm2/
+
+# ==========================================
+# DATABASE EXPORTS / GENERATED FILES
+# ==========================================
+
+*.csv
+*.xlsx
+*.sqlite3
+*.db
+
+# ==========================================
+# TEMP FILES
+# ==========================================
+
+tmp/
+temp/
+
+# ==========================================
+# JDBC / JAVA
+# ==========================================
+
+*.jar
+
+# ==========================================
+# Linux runtime files
+# ==========================================
+
+*.pid
+*.sock
