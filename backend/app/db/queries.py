@@ -24,7 +24,7 @@ FILTER_FIELDS: Dict[str, str] = {
     # Header (isH)
     "DomainCode": 'isH."DomainCode"',
     "TraceCode": 'isH."TraceCode"',
-    "TraceDate": 'isH."TraceDate"',
+    # "TraceDate": 'isH."TraceDate"',
     "CustomerCode": 'isH."CustomerCode"',
     "TraceFileName": 'isH."TraceFileName"',
     "HeaderLastModifiedDateTime": 'isH."LastModifiedDateTime"',
@@ -38,7 +38,8 @@ FILTER_FIELDS: Dict[str, str] = {
     "InvoiceDate": 'isl."InvoiceDate"',
     "InvoiceNumber": 'isl."InvoiceNumber"',
     "InvoiceLine": 'isl."InvoiceLine"',
-    "CurrencyCode": 'isl."CurrencyCode"',
+    "TraceContract": 'isl."ContractCode"',                        
+    # "CurrencyCode": 'isl."CurrencyCode"',
     "ItemCode": 'isl."ItemCode"',
 
     # IndAddress (ia)
