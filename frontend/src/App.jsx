@@ -46,7 +46,7 @@ export default function App() {
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.CustomerCode",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.CustomShort3",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.ShipToName",
-  "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.GroupID",
+  // "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.GroupID",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.HIN1",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.GLN",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.DEANumber",
@@ -54,7 +54,7 @@ export default function App() {
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.CustomShort0",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.Action",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.ActionDate",
-  "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.LineErrorMessage",
+  // "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.LineErrorMessage",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.PricingTier",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.CustomShort2",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.ShipToAddress1",
@@ -65,8 +65,8 @@ export default function App() {
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.ShipToStateCode",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.BillToName",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.BillToAddress1",
-  "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.BillToAddress2",
-  "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.BillToAddress3",
+  // "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.BillToAddress2",
+  // "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.BillToAddress3",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.BillToZip",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.BillToCity",
   "urn:field:com.qad.tam.indirectsales.IIndirectSalesLineV2:IndirectSalesLineV2.BillToStateCode",
@@ -445,21 +445,56 @@ async function downloadAllCSV() {
       worksheet.addRow(row);
     });
 
+     // ----------------------------
+    // Column indexes
+    // ----------------------------
+    const invoiceDateColIndex =
+      headers.findIndex(
+        (h) => String(h).replace(/"/g, "").trim() === "Invoice Date"
+      ) + 1;
+
     const actionColIndex =
       headers.findIndex(
         (h) => String(h).replace(/"/g, "").trim() === "Action"
       ) + 1;
+
+    // ----------------------------
+    // Date formatting helper
+    // ----------------------------
+    function formatToMDY(value) {
+      if (!value) return "";
+
+      const date = new Date(value);
+
+      if (isNaN(date.getTime())) return "";
+
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      const year = date.getFullYear();
+
+      return `${month}/${day}/${year}`; // M/d/yyyy
+    }
+
+    // ----------------------------
+    // Apply Invoice Date formatting
+    // ----------------------------
+    if (invoiceDateColIndex > 0) {
+      for (let rowNumber = 3; rowNumber <= worksheet.rowCount; rowNumber++) {
+        const cell = worksheet.getCell(rowNumber, invoiceDateColIndex);
+        cell.value = formatToMDY(cell.value);
+      }
+    }
 
     if (actionColIndex > 0) {
       for (let rowNumber = 3; rowNumber <= worksheet.rowCount; rowNumber++) {
         worksheet.getCell(rowNumber, actionColIndex).dataValidation = {
           type: "list",
           allowBlank: true,
-          formulae: ['"Approve,Reject,Reverse,None"'],
+          formulae: ['"Approve,Approve Dist CB,Reject,Reverse,None"'],
           showErrorMessage: true,
           errorStyle: "error",
           errorTitle: "Invalid Action",
-          error: "Please select Approve, Reject, Reverse, or None.",
+          error: "Please select Approve,Approve Dist CB, Reject, Reverse, or None.",
         };
       }
     }

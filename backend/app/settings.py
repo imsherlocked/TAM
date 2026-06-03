@@ -40,12 +40,12 @@ class Settings(BaseSettings):
         "validateServerCertificate=false;"
     )
     # jdbc_url: str = (
-    #     "jdbc:datadirect:openedge://var0cm4xdb04.odqad.com:18111;"
+    #     "jdbc:datadirect:openedge://var0cm4xdb05.odqad.com:18111;"
     #     "databaseName=mfgdb;"
     #     "EncryptionMethod=ssl;"
     #     "CryptoProtocolVersion=TLSv1.2;"
     #     "validateServerCertificate=false;"
-    #     "truncateTooLarge=output"
+    #     # "truncateTooLarge=output"
     # )
 
     # Path to the OpenEdge JDBC jar

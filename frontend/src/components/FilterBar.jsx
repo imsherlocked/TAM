@@ -1,5 +1,4 @@
 import React from "react";
-
 const OPERATORS = [
   { value: "equals", label: "equals" },
   { value: "not_equals", label: "not equals" },
@@ -40,11 +39,52 @@ export default function FilterBar({
 
   return (
     <div className="bar">
+
+      <div className="statusCodes">
+      <div className="statusTitle"> Status Codes </div>
+      <div class="legend">
+          <div class="legend-item">
+            {/* <div class="color-box planned"></div> */}
+            <span>1 – Initial</span>
+          </div>
+
+          <div class="legend-item">
+            {/* <div class="color-box closed"></div> */}
+            <span>2 – Unmatched</span>
+          </div>
+
+          <div class="legend-item">
+            {/* <div class="color-box released"></div> */}
+            <span>4 – Match-Passed</span>
+          </div>
+
+          <div class="legend-item">
+            {/* <div class="color-box firm"></div> */}
+            <span>5 – ChargeBack-Review</span>
+          </div>
+          <div class="legend-item">
+            {/* <div class="color-box firm"></div> */}
+            <span>6 – Approved</span>
+          </div>
+          <div class="legend-item">
+            {/* <div class="color-box firm"></div> */}
+            <span>8 – Rejected</span>
+          </div>
+          <div class="legend-item">
+            {/* <div class="color-box firm"></div> */}
+            <span>9 – Approved Dist CB</span>
+          </div>
+        </div>
+      </div>
+
+<br></br>
+
       <div className="top">
         <div className="title">My Searches</div>
-
         
       </div>
+    
+    
 
       <div className="rows">
         {filters.map((f, idx) => (
@@ -90,7 +130,12 @@ export default function FilterBar({
             </button>
 
             {idx === filters.length - 1 ? (
-              <button className="iconBtn" onClick={addRow} disabled={loading} title="Add">
+              <button
+                className="iconBtn"
+                onClick={addRow}
+                disabled={loading}
+                title="Add"
+              >
                 +
               </button>
             ) : (
@@ -152,6 +197,7 @@ const css = `
 }
 .title{
   font-weight:600;
+  font-size:25px;
   color:#111827;
 }
 .actions{
@@ -233,5 +279,49 @@ const css = `
   border-radius:8px;
   border:1px solid #d1d5db;
 }
-`;
 
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.planned {
+  background-color: #ffc107;
+}
+
+.closed {
+  background-color: #595d5994;
+}
+
+.released {
+  background-color: #4caf50;
+}
+
+.firm {
+  background-color: #f44111;
+}
+
+.statusTitle{
+font-weight:400;
+  color:#111827;
+}
+
+.statusCodes{
+padding:8px;
+border: 1px solid black;
+}
+
+`;

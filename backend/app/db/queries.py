@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Tuple
 from collections import defaultdict
 from datetime import datetime, timedelta
+# from dateutil.relativedelta import relativedelta
 import logging
 import csv
 import io
@@ -65,7 +66,7 @@ SELECT
   ia."IndAddressCode"                         AS "Indirect Address",
   /*CAST(ia."AddressName" AS VARCHAR(2000))     AS "Indirect Address Name",*/
   SUBSTRING(ia."AddressName", 1, 50) AS "Indirect Address Name",
- isH."TraceDate"                              AS "Trace Date",
+ /*isH."TraceDate"                              AS "Trace Date",*/
   bg."BuyingGroupCode"                        AS "Buying Group",
   bg."BuyingGroupDescription"                 AS "Buying Group Description",
 
@@ -73,7 +74,7 @@ SELECT
   pt."pt_desc1"                               AS "Item Description",
 
   isl."SalesLine"                             AS "Line",
-  isl."StatusCode"                            AS "StatusCode",
+  /*isl."StatusCode"                            AS "StatusCode",*/
   CASE
     WHEN isl."StatusCode" = 1 THEN 'Initial'
     WHEN isl."StatusCode" = 2 THEN 'Unmatched'
@@ -105,7 +106,8 @@ END AS "Status",
   /*isl."EntityCode"                            AS "Distribution Center",*/
   isl."CustomShort0"                          AS "Distribution Center",
   /*isl."ActionUser"                            AS "Action",*/
-  COALESCE(isl."ActionUser", 'none')                   AS "Action",
+  /*COALESCE(isl."ActionUser", 'none')                   AS "Action",*/
+  'None'                  AS "Action",
   isl."ActionDate"                            AS "Action Date",
   
  
@@ -139,8 +141,8 @@ COALESCE(isl."ShipToAddress3", ad."ad_line3") AS "Address 3",
 
   isl."BillToName"                            AS "Bill-To Name",
   isl."BillToAddress1"                        AS "Address",
-  isl."BillToAddress2"                        AS "Address 2",
-  isl."BillToAddress3"                        AS "Address 3",
+  /*isl."BillToAddress2"                        AS "Address 2",
+  isl."BillToAddress3"                        AS "Address 3",*/
   isl."BillToZip"                             AS "Postal Code",
   isl."BillToCity"                            AS "City",
   isl."BillToStateCode"                       AS "State",
@@ -155,7 +157,7 @@ COALESCE(isl."ShipToAddress3", ad."ad_line3") AS "Address 3",
   isl."SuggestedItemDescription"              AS "Trace Item Desc",
 
   isl."CurrencyCode"                          AS "Currency",
-  CAST(NULL AS VARCHAR(40))                   AS "Description",
+  /*CAST(NULL AS VARCHAR(40))                   AS "Description",*/
 
   isl."SellingQuantity"                       AS "Selling Quantity",
   isl."SellingUnitofMeasure"                  AS "Selling UM",
@@ -499,6 +501,7 @@ def get_previous_month_range():
 
     # Last day of previous month
     last_day_prev_month = first_day_current_month - timedelta(days=1)
+    # last_day_prev_month = first_day_current_month - relativedelta(months=2)
 
     # First day of previous month
     first_day_prev_month = last_day_prev_month.replace(day=1)
