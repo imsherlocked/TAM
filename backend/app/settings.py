@@ -32,21 +32,21 @@ class Settings(BaseSettings):
     openedge_password: str
 
     jdbc_driver: str = "com.ddtek.jdbc.openedge.OpenEdgeDriver"
-    jdbc_url: str = (
-        "jdbc:datadirect:openedge://var0cm4xdb04.odqad.com:18111;"
-        "databaseName=mfgdb;"
-        "EncryptionMethod=ssl;"
-        "CryptoProtocolVersion=TLSv1.2;"
-        "validateServerCertificate=false;"
-    )
     # jdbc_url: str = (
-    #     "jdbc:datadirect:openedge://var0cm4xdb05.odqad.com:18111;"
+    #     "jdbc:datadirect:openedge://var0cm4xdb04.odqad.com:18111;"
     #     "databaseName=mfgdb;"
     #     "EncryptionMethod=ssl;"
     #     "CryptoProtocolVersion=TLSv1.2;"
     #     "validateServerCertificate=false;"
-    #     # "truncateTooLarge=output"
     # )
+    jdbc_url: str = (
+        "jdbc:datadirect:openedge://var0cm4xdb05.odqad.com:18111;"
+        "databaseName=mfgdb;"
+        "EncryptionMethod=ssl;"
+        "CryptoProtocolVersion=TLSv1.2;"
+        "validateServerCertificate=false;"
+        # "truncateTooLarge=output"
+    )
 
     # Path to the OpenEdge JDBC jar
     openedge_jar_path: str = str(
